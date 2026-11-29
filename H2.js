@@ -166,8 +166,8 @@ function updateVolumeDisplay() {
 		Math.round(document.getElementById("mediaPlayer").volume * 100) + "%";
 }
 
-// Size of one step of the - and + buttons (0.05 = 5 percentage points)
-const VOLUME_STEP = 0.05;
+// Size of one step of the - and + buttons (0.02 = 2 percentage points)
+const VOLUME_STEP = 0.02;
 
 function changeVolume(pChange) {
 	const mediaPlayer = document.getElementById('mediaPlayer');
@@ -329,13 +329,14 @@ let volumeIsSettable = true;
 
 // ---- Fixed volume boost (Web Audio) ----
 // The audio is routed through a fixed gain (BOOST_GAIN) and a limiter, so the volume
-// buttons (0-100%) cover up to BOOST_GAIN times the normal maximum. The page starts at
-// DEFAULT_BOOST_VOLUME, which sounds as loud as the old 100%. The user cannot change
+// buttons (0-100%) cover up to BOOST_GAIN times the normal maximum. 
+// // The page starts at DEFAULT_BOOST_VOLUME (0.3 × 2 = 60% of the old maximum).
+// The user cannot change
 // the boost, and it exists only while the page is open (the device volume is never touched).
 // Skipped for audio or video from another website (no CORS: Web Audio would make it silent),
 // when Web Audio is missing, and on iOS (volume cannot be set there).
 const BOOST_GAIN = 2;
-const DEFAULT_BOOST_VOLUME = 0.5;
+const DEFAULT_BOOST_VOLUME = 0.3;
 let audioCtx = null;
 let boostBuilt = false;
 let userChangedVolume = false;
