@@ -37,7 +37,8 @@ function changePlaybackSpeed(change) {
     const player = document.getElementById("mediaPlayer");
 
     // Change speed relative to current speed
-    player.playbackRate *= (1 + change);
+    // player.playbackRate *= (1 + change);
+    player.playbackRate += change;
 
     // Set minimum and maximum speeds
     player.playbackRate = Math.max(0.25,
